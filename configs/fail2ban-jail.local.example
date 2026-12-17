@@ -1,0 +1,8 @@
+# Example only. Review paths and service names for your own Linux installation.
+# Copy to /etc/fail2ban/jail.local only when you administer this machine.
+[sshd]
+enabled = true
+backend = auto
+# Debian/Kali commonly uses /var/log/auth.log; systemd may use journal backend.
+# Uncomment and verify the correct log path for your system if needed:
+# logpath = /var/log/auth.log

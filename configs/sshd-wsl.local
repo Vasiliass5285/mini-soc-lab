@@ -1,0 +1,9 @@
+# Reference notes for an SSH server in a WSL learning lab.
+# This is not an automatically applied configuration.
+# Keep password/key authentication choices appropriate for your own lab.
+# Do not expose an SSH service to untrusted networks.
+#
+# Suggested review commands:
+#   sudo sshd -t
+#   sudo systemctl status ssh
+#   sudo journalctl -u ssh --no-pager -n 30
