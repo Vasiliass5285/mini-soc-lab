@@ -3,27 +3,17 @@ set -u
 
 echo "=== Mini-SOC Log Summary (WARMACHINE) ==="
 echo "Date: $(date)"
-echo
 
-if command -v journalctl >/dev/null 2>&1; then
-    echo "[1] Recent warnings and errors from the system journal"
-    sudo journalctl -p warning..alert -n 20 --no-pager 2>&1 || true
-else
-    echo "journalctl is not available."
-fi
-echo
+echo "[1] Recent warnings and errors"
+sudo journalctl -p warning..alert -n 20 --no-pager 2>&1 || true
 
 if [ -r /var/log/auth.log ]; then
-    echo "[2] Recent SSH/authentication-related log entries"
-    grep -Ei 'ssh|sshd|authentication|failed password|invalid user' /var/log/auth.log \
-        | tail -n 20 || true
-elif command -v journalctl >/dev/null 2>&1; then
-    echo "[2] Recent SSH service journal entries"
-    sudo journalctl -u ssh -n 20 --no-pager 2>&1 || \
-        sudo journalctl -u sshd -n 20 --no-pager 2>&1 || true
+    echo "[2] SSH/authentication entries"
+    matches=$(grep -Ei 'sshd|authentication|failed password|invalid user' /var/log/auth.log | tail -n 20)
+    echo "${matches:-Hakuna entries zilizopatikana.}"
 else
-    echo "No readable authentication log or journalctl command was found."
+    echo "[2] SSH journal entries"
+    sudo journalctl -u ssh -u sshd -n 20 --no-pager 2>&1 || true
 fi
 
-echo
 echo "=== Log summary complete ==="
